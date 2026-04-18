@@ -1,132 +1,266 @@
 # 📝 Text Summarizer
 
-![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python)
-![NLP](https://img.shields.io/badge/NLP-Text%20Summarization-green)
-![Status](https://img.shields.io/badge/Status-Active-success)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-
-A simple yet powerful **Natural Language Processing (NLP)** project that generates concise summaries from large text using extractive techniques.
-
----
-
-## 📸 Demo
-
-> [!TIP]
-> Use the example below to see how the summarizer distills information.
-
-### 🔹 Example Output
-**Input:**
-> "Artificial Intelligence is transforming industries by enabling machines to learn from data. It allows for the automation of complex tasks that previously required human intelligence. From healthcare to finance, AI is being integrated to improve efficiency and accuracy. However, ethical considerations remain a primary concern for developers."
-
-**Output:**
-> "Artificial Intelligence is transforming industries by enabling machines to learn from data. AI is being integrated to improve efficiency and accuracy."
+A scalable **Natural Language Processing (NLP)** application that generates concise summaries from large text inputs. The project supports both **extractive** and **abstractive** summarization approaches, powered by a Flask backend and an optional Streamlit frontend.
 
 ---
 
 ## 🚀 Overview
 
-This project automatically reduces long text into shorter, meaningful summaries by identifying the most important sentences. It employs an **Extractive Summarization** approach, meaning it picks the most relevant sentences directly from the source text rather than generating new wording.
+The **Text Summarizer** is designed to help users quickly extract key information from lengthy text. It provides:
 
-It uses fundamental NLP techniques such as:
-- **Tokenization**: Breaking text into individual units.
-- **Stopword removal**: Filtering out common words (the, is, at) that add no semantic value.
-- **Word frequency analysis**: Determining which words define the topic.
-- **Sentence scoring**: Ranking sentences based on the importance of the words they contain.
+* **Abstractive summarization** using Transformer models (T5)
+* **Extractive summarization** using classical NLP techniques
+
+The system can be deployed as a web application with a user-friendly interface or used as a standalone backend API.
 
 ---
 
 ## ✨ Features
 
-- 🔹 **Extractive Summarization**: High-fidelity sentence selection.
-- 🔹 **Sentence Ranking Algorithm**: Logic-based scoring for accuracy.
-- 🔹 **Noise Reduction**: Automatically cleans punctuation and stopwords.
-- 🔹 **Fast & Lightweight**: Minimal dependencies, runs in seconds.
-- 🔹 **Beginner-Friendly**: Clean, documented Python code.
+* 🔹 **Dual Summarization Modes**
+
+  * Abstractive (Transformer-based)
+  * Extractive (frequency-based sentence scoring)
+
+* 🔹 **Backend API**
+
+  * Built with Flask
+  * Handles text processing and summarization requests
+
+* 🔹 **Interactive Frontend**
+
+  * Built with Streamlit
+  * Simple and intuitive UI
+
+* 🔹 **Efficient Processing**
+
+  * Lightweight extractive pipeline
+  * High-quality transformer-based summaries
+
+* 🔹 **Modular Architecture**
+
+  * Clean separation between backend, frontend, and model logic
 
 ---
 
 ## 🧠 How It Works
 
-The pipeline consists of the following logic:
+### 🔸 Abstractive Summarization
 
-1. **Tokenization**
-   - Split text into sentences and individual words using `nltk`.
-2. **Cleaning**
-   - Remove stopwords and special characters to focus on "content words."
-3. **Frequency Table**
-   - Assign weights to words; the more a keyword appears, the higher its weight.
-4. **Sentence Scoring**
-   - Every sentence receives a score based on the sum of the weights of its words.
-5. **Summary Generation**
-   - The top $N$ sentences with the highest scores are selected and reassembled.
+* Uses the **T5 (Text-to-Text Transfer Transformer)** model
+* Generates new sentences that paraphrase the original content
+* Implemented using Hugging Face Transformers
+
+### 🔸 Extractive Summarization
+
+* Selects the most important sentences from the input text
+* Pipeline includes:
+
+  1. Tokenization
+  2. Stopword removal
+  3. Word frequency calculation
+  4. Sentence scoring
+  5. Top sentence selection
+
+---
+
+## 🏗️ Project Structure
+
+```
+Text-Summarizer/
+│
+├── requirements.txt
+│
+├── backend/
+│   ├── app.py          # Flask API
+│   └── model.py        # T5 summarizer implementation
+│
+├── frontend/
+│   └── streamlit_app.py # Streamlit UI
+│
+└── README.md
+```
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Component | Technology |
-| :--- | :--- |
-| **Language** | Python 3.x |
-| **NLP Library** | [NLTK](https://www.nltk.org/) |
-| **Regex** | `re` (Standard Library) |
+| Component         | Technology                     |
+| ----------------- | ------------------------------ |
+| Language          | Python 3.x                     |
+| Backend           | Flask                          |
+| Frontend          | Streamlit                      |
+| NLP (Abstractive) | Hugging Face Transformers (T5) |
+| NLP (Extractive)  | NLTK, Regex (`re`)             |
 
 ---
 
 ## 📦 Installation
 
-### 1️⃣ Clone the repository
+### Prerequisites
+
+* Python 3.8+
+* pip
+
+### Steps
+
+1. Clone the repository:
+
 ```bash
-git clone [https://github.com/Kawinkawin/Text-Summarizer.git](https://github.com/Kawinkawin/Text-Summarizer.git)
+git clone https://github.com/your-username/Text-Summarizer.git
 cd Text-Summarizer
 ```
-###2️⃣Install dependencies
-```Bash
-pip install requirements.txt
 
+2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
 ```
 
-###🎯 Use Cases
-📄 Article Summarization: Quickly grasp the gist of long blog posts.
+---
 
-###📚 Academic Research: Scan through papers for key findings.
+## ▶️ Usage
 
-📰 News Aggregation: Generate bite-sized news snippets.
+### Run the Backend (Flask API)
 
-###⚡ Quick Content Preview: Automate descriptions for SEO or archives.
+```bash
+cd backend
+python app.py
+```
 
-###⚠️ Limitations
-Extractive Only: Does not paraphrase or "rewrite" text; it only selects existing sentences.
+* Server will start at: `http://127.0.0.1:5000`
 
-Context Blindness: Lacks deep semantic understanding (e.g., won't understand sarcasm).
+---
 
-Input Quality: Highly dependent on well-structured, grammatical input.
+### Run the Frontend (Streamlit)
 
-###🔮 Future Improvements
-[ ] Abstractive Summarization: Implement Transformers (HuggingFace) for paraphrasing.
+```bash
+cd frontend
+streamlit run streamlit_app.py
+```
 
-[ ] Web UI: Create a frontend using Streamlit or Flask.
+* Opens automatically in your browser
 
-[ ] Multi-language: Add support for Spanish, French, and Hindi.
+---
 
-[ ] PDF Support: Add a feature to upload and summarize PDF files directly.
+### Using the Application
 
-###🤝 Contributing
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create.
+1. Open the Streamlit interface
+2. Enter or paste your text
+3. Click **Summarize**
+4. View the generated summary
 
-Fork the Project
+---
 
-Create your Feature Branch (git checkout -b feature/AmazingFeature)
+## 🔌 API Reference
 
-Commit your Changes (git commit -m 'Add some AmazingFeature')
+### Endpoint
 
-Push to the Branch (git push origin feature/AmazingFeature)
+```
+POST /summarize
+```
 
-Open a Pull Request
+### Request Body
 
-###📜 License
-Distributed under the MIT License. See LICENSE for more information.
+```json
+{
+  "text": "Your input text here"
+}
+```
 
-###👨‍💻 Author
-Kawinkawin
+### Response
 
-GitHub: @Kawinkawin
+```json
+{
+  "summary": "Generated summary"
+}
+```
+
+---
+
+## 📸 Example
+
+### Input
+
+```
+Artificial Intelligence is transforming industries by enabling machines to learn from data. It allows automation of complex tasks. AI is widely used in healthcare and finance to improve efficiency and accuracy.
+```
+
+### Output
+
+```
+AI is transforming industries by enabling machines to learn from data and improve efficiency.
+```
+
+---
+
+## 🎯 Use Cases
+
+* 📄 Article summarization
+* 📚 Academic research review
+* 📰 News aggregation
+* ⚡ Quick content previews
+* 🧾 Document summarization
+
+---
+
+## ⚠️ Limitations
+
+* Extractive mode does not paraphrase text
+* Transformer models may require higher computational resources
+* Performance depends on input text quality
+* Limited contextual understanding in extractive approach
+
+---
+
+## 🔮 Future Improvements
+
+* [ ] Multi-language support
+* [ ] PDF/document upload support
+* [ ] Model optimization for faster inference
+* [ ] Deployment (Docker / Cloud)
+* [ ] User authentication & history tracking
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome and appreciated.
+
+1. Fork the repository
+2. Create a feature branch
+
+```bash
+git checkout -b feature/YourFeature
+```
+
+3. Commit changes
+
+```bash
+git commit -m "Add your feature"
+```
+
+4. Push to GitHub
+
+```bash
+git push origin feature/YourFeature
+```
+
+5. Open a Pull Request
+
+---
+
+## 📜 License
+
+This project is licensed under the **MIT License**.
+See the `LICENSE` file for details.
+
+---
+
+## 👨‍💻 Author
+
+**Kawinkawin**
+GitHub: [https://github.com/Kawinkawin](https://github.com/Kawinkawin)
+
+---
+
